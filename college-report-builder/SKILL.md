@@ -95,6 +95,42 @@ The user rewrites these by hand, so keep them simple and concise:
   scope, references. Keep expected outcomes in future tense until they are
   built — never write results for work that does not exist yet.
 
+## Building from an official department format
+
+When the user supplies an official department format (for example a PDF of
+the department's own report template), build FRESH from that format only:
+
+- Keep the format's text, logos, structure and wording as-is. Swap only the
+  identifying details (names, USNs, course codes) where required, and add
+  content in the suitable places. Do not reuse a self-built report's text or
+  layout.
+- If the user says to forget a report built earlier, set it aside and build
+  fresh from the format. Park the old work with a versioned backup — do not
+  delete it.
+- The format's own first page becomes the report's front page, with the
+  identifying details swapped in. Use it at the report's page size. Do not
+  resize the format's logos — if a logo looks small, measure it against the
+  format before assuming it was shrunk.
+- Certificate: keep the format's wording verbatim. Keep a signature block
+  for every role the format names (for example Guide, Coordinator and HoD),
+  even when one person holds two roles. If the user asks for the title and
+  the authors to stand out in the certificate, bold them and keep the rest
+  regular.
+- Acknowledgement: split into separate paragraphs, one thank-you per person
+  or group, matching the format.
+- Every chapter starts on a fresh page. Match the format's chapter and
+  section heading sizes and alignment — chapter headings large and
+  left-aligned, with the chapter number and title as the format shows them.
+  Abstract, Acknowledgement and the table of contents get the same large
+  chapter-style heading.
+- Headings may use a different font from the body. Verify the fonts in the
+  FILE itself (font spans in the built PDF), never by claiming it — a heading
+  can silently fall back to a different font if the Heading style's theme
+  attributes are not stripped from the document source. If the named font is
+  not installed on the build machine, the PDF will substitute a metrically
+  identical font and the real font renders on the user's machine — say so
+  plainly.
+
 ## Front page
 
 - A front page is either built fresh or taken from a template the user
@@ -124,6 +160,8 @@ The user rewrites these by hand, so keep them simple and concise:
 - No heading stranded at the bottom of a page without its content.
 - No thin or mostly-empty pages — fill them with real content drawn from the
   report's own findings, not padding.
+- Body line spacing is the normal spacing from the user's other reports
+  unless he asks otherwise. Do not force a larger spacing throughout.
 - Bibliography / references whole on one page, on their own final page.
 - Every table whole on one page, never split across a page break.
 - Index page numbers re-matched to the final layout after every rebuild. The
@@ -182,6 +220,16 @@ The user rewrites these by hand, so keep them simple and concise:
 - Show figure candidates to the user first when they supply images, and add
   only the ones they pick, each with a caption and a source.
 - Tables: plain, whole on one page, numbered, with a caption.
+- App or output screenshots: reduce to about half the page width, cropped
+  at the top if needed — lower content may be cut if the user allows it —
+  with a short description under each, not a long parenthetical. Never make a
+  whole page one screenshot.
+- If a chapter-start page looks empty because a long table was pushed to the
+  next page, bringing the table up onto the chapter start page can fix it —
+  but use targeted keepNext on the specific rows only, never a global
+  keep-together (which can push a table whole onto the next page and leave the
+  previous page mostly empty). A split table is sometimes the better
+  trade-off — flag it and let the user decide.
 
 ## Build chain
 
@@ -209,6 +257,14 @@ The user rewrites these by hand, so keep them simple and concise:
   and body page sizes match.
 - Rebuild and recheck the whole PDF after any change to content, tables,
   figures or page breaks.
+- Verify fonts in the built PDF itself (font spans), especially headings — a
+  heading can silently render in the wrong font even when the style names the
+  right one.
+- Probe the table of contents, list of figures and list of tables page
+  numbers from the built PDF and rebuild so they match the real pages.
+  Re-probe after every change that moves content.
+- Grep the final PDF and document for any word or tool name the user said
+  must stay out of the report, and confirm zero mentions.
 - When a combined file is built from the current version, check the combined
   order page by page (cover, index, report) and leave the separate files
   untouched.
@@ -226,12 +282,18 @@ The user rewrites these by hand, so keep them simple and concise:
 - If the user has not answered whether a report was submitted, do not assume
   it was. Keep asking once, plainly, at the next natural moment — not as a
   stack of reminders.
+- If the user asks for only the front page, deliver just that page: as a PDF
+  by extracting page 1 from the report, or as an ODF (.odt) by building a
+  one-page document with the front-page image at full A4. Note that the front
+  page is a page image, so its text is not editable in the ODT.
 
 ## What never goes in a report
 
 - No invented metrics, links, citations, code outputs or achievements.
 - No content copied from a reference report — a reference supplies structure
   only.
+- No mention of a method or tool the user said must stay out of the report,
+  anywhere in the document — verify with a grep on the final files.
 - No personal details about the user beyond what they supplied for that exact
   document (name and USN as given, nothing else).
 - No section the named format does not have.

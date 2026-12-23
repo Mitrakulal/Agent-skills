@@ -1,0 +1,5 @@
+name: stay_hydrated
+title: Stay Hydrated
+description: A general workflow for repeated delegated checks, screening, outreach and reporting with guardrails, dedupe and proof in every report.
+category: Work and knowledge
+include_in_prompt: true
